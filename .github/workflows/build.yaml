@@ -1,0 +1,30 @@
+# Attaches the released app's .wasm to its GitHub Release (tag: <app>-<version>).
+name: Build release asset
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build and upload
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          app=${TAG%-*}
+          test -d "apps/$app" || { echo "::error::no app for tag $TAG"; exit 1; }
+          pnpm --filter "$app" run build
+          gh release upload "$TAG" "apps/$app/wasm/$app.wasm"

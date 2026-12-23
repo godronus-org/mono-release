@@ -1,0 +1,9 @@
+{
+  "name": "app-one",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p ../../tsconfig.json && fastedge-build --input ./src/index.ts --output ./wasm/app-one.wasm --tsconfig ../../tsconfig.json"
+  }
+}

@@ -1,0 +1,10 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    uses: godronus-org/toolkit/.github/workflows/release.yaml@v1
+    secrets: inherit
